@@ -1,0 +1,10 @@
+#!name = 通用插件
+#!desc = 通用插件
+#!author = hex0xfff-dev
+#!homepage = https://github.com/hex0xfff-dev/loon-plugins
+#!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/main/assets/general-plugin.png
+#!date = 2026-12-17
+
+[Rule]
+DOMAIN, msmp.abchina.com.cn, REJECT
+DOMAIN, idmsa.apple.com, DIRECT
