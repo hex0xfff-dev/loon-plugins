@@ -1,0 +1,12 @@
+#!name = 住这儿去广告
+#!desc = 移除开屏广告
+#!author = hex0xfff-dev
+#!homepage = https://github.com/hex0xfff-dev/loon-plugins
+#!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/dev/assets/zhuzheer_icon.png
+#!date = 2026-12-17
+
+[Mitm]
+hostname = api.5th.zone
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/api.5th.zone\/ads\/v3\/type\/1\/items/i then reject(404)
