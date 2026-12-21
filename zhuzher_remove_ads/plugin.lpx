@@ -1,8 +1,9 @@
 #!name = 住这儿去广告
-#!desc = 移除开屏广告
+#!desc = 移除开屏广告，移除首页广告轮播，移除家服推荐、房屋租赁买卖、活动
 #!author = hex0xfff-dev
 #!homepage = https://github.com/hex0xfff-dev/loon-plugins
 #!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/main/zhuzher_remove_ads/icon.png
+#!loon_version = 3.5.1(983)
 #!date = 2026-12-21
 
 [Mitm]
@@ -10,6 +11,7 @@ hostname = api.5th.zone
 
 [Rewrite]
 request if ${url} == "https://api.5th.zone/ads/v3/type/1/items" then reject_dict(200)
-
-[Script]
-response if ${url} ~= ^https?:\/\/api\.5th\.zone\/rocinante\/home\/init && ${response.status} == 200 && ${response.header['Content-Type']} ~= /application\/json/i then script("modify_response.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then response.json.replace("ads.swiper", [])
+response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then response.json.replace("assets", {})
+response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then response.json.replace("benefits", [])
+response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then response.json.replace("homeService.homeServiceProducts", [])
