@@ -1,0 +1,15 @@
+#!name = 住这儿去广告
+#!desc = 移除开屏广告
+#!author = hex0xfff-dev
+#!homepage = https://github.com/hex0xfff-dev/loon-plugins
+#!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/main/zhuzher/icon.png
+#!date = 2026-12-21
+
+[Mitm]
+hostname = api.5th.zone
+
+[Rewrite]
+request if ${url} == "https://api.5th.zone/ads/v3/type/1/items" then reject_dict(200)
+
+[Script]
+response if ${url} ~= ^https?:\/\/api\.5th\.zone\/rocinante\/home\/init && ${response.status} == 200 && ${response.header['Content-Type']} ~= /application\/json/i then script("modify_response.js") with requires_body=true
