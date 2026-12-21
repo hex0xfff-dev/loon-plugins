@@ -2,7 +2,7 @@
 #!desc = 移除开屏广告
 #!author = hex0xfff-dev
 #!homepage = https://github.com/hex0xfff-dev/loon-plugins
-#!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/main/zhuzher/icon.png
+#!icon = https://raw.githubusercontent.com/hex0xfff-dev/loon-plugins/refs/heads/main/zhuzher_remove_ads/icon.png
 #!date = 2026-12-21
 
 [Mitm]
