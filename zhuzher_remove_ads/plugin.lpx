@@ -11,9 +11,5 @@ hostname = api.5th.zone
 
 [Rewrite]
 request if ${url} == "https://api.5th.zone/ads/v3/type/1/items" then reject_dict(200)
-response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then {
-  response.body.json.replace("ads.swiper", [])
-  response.body.json.replace("assets", {})
-  response.body.json.replace("benefits", [])
-  response.body.json.replace("homeService.homeServiceProducts", [])
-}
+response if ${url} ~= /^https?:\/\/api\.5th\.zone\/rocinante\/home\/init/i then response.json.replace(["ads.swiper", "assets", "benefits", "homeService.homeServiceProducts"], [null, null, null, null])
+
