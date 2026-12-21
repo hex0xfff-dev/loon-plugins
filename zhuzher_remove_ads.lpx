@@ -9,4 +9,4 @@
 hostname = api.5th.zone
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/api.5th.zone\/ads\/v3\/type\/1\/items/i then reject_dict(200)
+request if ${url} == "https://api.5th.zone/ads/v3/type/1/items" then reject_dict(200)
